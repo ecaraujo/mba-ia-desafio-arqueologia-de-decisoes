@@ -135,12 +135,14 @@ Os critérios de aceite foram convertidos em comandos ([`_trabalho/06-checklist-
 - o último commit do base (`683762f`) é ancestral da `main`;
 - `git diff --stat 683762f main -- . ':!docs/adrs' ':!docs/HLD.md' ':!docs/c4' ':!README.md'` sai vazio.
 
-Compilação do C4: ver a seção abaixo.
+Compilação do C4: `plantuml -checkonly` termina com código 0 (detalhes abaixo).
 
 ### Compilação do C4
 
-Pendente nesta máquina: o download do `plantuml.jar` foi bloqueado pela política de permissões do ambiente durante a sessão. Os três arquivos usam a biblioteca padrão (`!include <C4/...>`) e foram revisados à mão. Antes de publicar, rode o comando do avaliador:
+Os três arquivos usam a biblioteca C4 padrão do PlantUML (`!include <C4/...>`). Foram compilados com o `plantuml.jar` oficial (versão 1.2026.10), baixado fora do repositório, usando o mesmo comando do avaliador:
 
 ```bash
-java -jar plantuml.jar -checkonly "docs/c4/*.puml"; echo $?
+java -jar plantuml.jar -checkonly "docs/c4/*.puml"; echo $?   # 0
 ```
+
+Os PNG gerados foram conferidos visualmente e não fazem parte da entrega. O download do jar chegou a ser bloqueado pela política de permissões do ambiente e só foi feito depois da autorização explícita do autor.
